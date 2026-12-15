@@ -1,0 +1,41 @@
+html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"Segoe UI",system-ui,sans-serif;color:#e8e6dc}
+#scene{position:fixed;inset:0;width:100%;height:100%;outline:none;touch-action:none}
+#hud{position:fixed;inset:14px;pointer-events:none;}
+#hud>*{pointer-events:auto}
+.shop-card{position:relative;width:62px;height:62px;transform:rotate(45deg);margin:8px;background:rgba(20,24,18,.72);border:2px solid #e8e6dc;border-radius:12px;cursor:pointer;transition:.15s;backdrop-filter:blur(4px);overflow:hidden}
+.shop-card:hover{background:rgba(120,140,80,.75);box-shadow:0 0 18px rgba(200,220,120,.6)}
+.shop-card:disabled{cursor:wait;opacity:.6}
+.shop-card img{position:absolute;width:100px;height:100px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-45deg);pointer-events:none}
+.bench{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:14px}
+.slot{position:relative;width:56px;height:56px;border:2px solid #e8e6dc;border-radius:12px;background:rgba(20,24,18,.65);backdrop-filter:blur(4px);transition:.15s;overflow:hidden}
+.slot:hover{background-color:rgba(120,140,80,.7)}
+.credits{position:absolute;right:16px;bottom:6px;font-size:10px;opacity:.7;text-shadow:0 1px 3px #000}
+.credits a{color:inherit}
+.slot.filled{cursor:grab}
+.slot img{position:absolute;width:95px;height:95px;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.slot.over{background-color:rgba(120,140,80,.7);border-color:#fff}
+.sell-target{position:absolute;left:calc(100% + 14px);width:60px;height:60px;display:flex;align-items:center;justify-content:center;color:#e8e6dc;text-shadow:0 1px 5px #000;transition:color .15s,filter .15s}
+.sell-target svg{width:36px;height:36px;filter:drop-shadow(0 1px 3px #000)}
+.sell-target>*{pointer-events:none}
+.sell-target.over{color:#f4d35e;filter:drop-shadow(0 0 6px rgba(244,211,94,.65))}
+.sell-value{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);padding:3px 7px;border-radius:5px;background:rgba(20,24,18,.9);font-size:14px;font-weight:700}
+.ghost{display:none;position:fixed;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;z-index:10}
+.ghost img{width:100%;height:100%}
+.shop-status{position:absolute;bottom:95px;left:50%;transform:translateX(-50%);padding:4px 10px;border-radius:6px;background:rgba(20,24,18,.85);font-size:13px}
+.shop-status:empty{display:none}
+body.dragging,body.dragging *{cursor:grabbing!important}
+body{user-select:none;-webkit-user-select:none}
+
+.topbar{position:absolute;top:10px;left:10px;right:10px;display:grid;grid-template-columns:1fr auto 1fr;align-items:start}
+.side-btn{justify-self:start;margin-top:14px}
+.side-btn.right{justify-self:end}
+.shop{position:relative;display:flex;align-items:center;gap:18px}
+.reroll{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:14px;display:flex;flex-direction:row;align-items:center;font-size:26px}
+.reroll sl-icon-button{color:#e8e6dc}
+.reroll sl-icon-button::part(base){color:#e8e6dc;text-shadow:0 1px 4px #000}
+.reroll sl-icon-button::part(base):hover{color:#f4d35e}
+.profile{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(20,24,18,.65);backdrop-filter:blur(4px)}
+.profile .who{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.profile .name{font-size:13px;font-weight:600}
+.panel-list{display:flex;flex-direction:column;gap:12px}
+.panel-list sl-card{width:100%}

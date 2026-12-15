@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tank Auto Chess</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="hud" class="sl-theme-dark">
+      <div class="topbar">
+        <sl-button id="crewBtn" class="side-btn" variant="default" size="large" pill>
+          <sl-icon slot="prefix" name="people-fill"></sl-icon>Crew Upgrades
+        </sl-button>
+        <div class="shop">
+          <button class="shop-card" type="button"></button>
+          <button class="shop-card" type="button"></button>
+          <button class="shop-card" type="button"></button>
+          <button class="shop-card" type="button"></button>
+          <button class="shop-card" type="button"></button>
+          <div class="reroll">
+            <sl-tooltip content="Reroll shop"><sl-icon-button name="arrow-repeat" label="Reroll"></sl-icon-button></sl-tooltip>
+            <sl-tooltip content="Lock shop"><sl-icon-button name="unlock-fill" label="Lock"></sl-icon-button></sl-tooltip>
+          </div>
+        </div>
+        <sl-button id="itemsBtn" class="side-btn right" variant="default" size="large" pill>
+          Items Shop<sl-icon slot="suffix" name="bag-fill"></sl-icon>
+        </sl-button>
+      </div>
+      <div class="profile">
+        <sl-avatar label="Commander"></sl-avatar>
+        <div class="who">
+          <span class="name">Commander</span>
+          <sl-badge variant="warning" pill><sl-icon name="coin"></sl-icon>&nbsp;<span id="coins">10</span></sl-badge>
+        </div>
+      </div>
+      <sl-drawer id="crewDrawer" label="Crew Upgrades" placement="start">
+        <div class="panel-list">
+          <sl-card><strong>Gunner Training</strong><br />+10% damage<sl-badge slot="footer" variant="warning" pill>5</sl-badge></sl-card>
+          <sl-card><strong>Armor Plating</strong><br />+15% hull<sl-badge slot="footer" variant="warning" pill>5</sl-badge></sl-card>
+          <sl-card><strong>Engine Tuning</strong><br />+10% speed<sl-badge slot="footer" variant="warning" pill>4</sl-badge></sl-card>
+        </div>
+      </sl-drawer>
+      <sl-drawer id="itemsDrawer" label="Items Shop" placement="end">
+        <div class="panel-list">
+          <sl-card><strong>Repair Kit</strong><br />Heal 30% hull<sl-badge slot="footer" variant="warning" pill>3</sl-badge></sl-card>
+          <sl-card><strong>HEAT Rounds</strong><br />Pierce armor<sl-badge slot="footer" variant="warning" pill>4</sl-badge></sl-card>
+          <sl-card><strong>Smoke Launcher</strong><br />Dodge a volley<sl-badge slot="footer" variant="warning" pill>3</sl-badge></sl-card>
+        </div>
+      </sl-drawer>
+      <div class="bench">
+        <div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div>
+        <div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div>
+        <div id="sellTarget" class="sell-target" role="img" aria-label="Drag a tank here to sell it" title="Drag a tank here to sell it">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12V5h16v5M3 9h3M16 8h3M8 16H3v-4h3" />
+            <circle cx="16" cy="16" r="5" />
+            <path d="M16 13v6m-2-2c0 .8.9 1.3 2 1.3s2-.5 2-1.3-.9-1.3-2-1.3-2-.5-2-1.3.9-1.3 2-1.3 2 .5 2 1.3M10 8c1-.7 3-.5 3.5.6" />
+          </svg><span class="sell-value" hidden></span>
+        </div>
+      </div>
+      <div id="shopStatus" class="shop-status" role="status" aria-live="polite"></div>
+      <div class="credits">
+        "<a href="https://skfb.ly/6RyAD" target="_blank" rel="noreferrer">Tiger I (PzKpfw VI Ausf. E)</a>" by M1RON,
+        <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> ·
+        "<a href="https://sketchfab.com/3d-models/m26-pershing-3f979a8783a4499487797f5d92004a5d" target="_blank" rel="noreferrer">M26 Pershing</a>" by Artemis03, CC BY 4.0 ·
+        "<a href="https://sketchfab.com/3d-models/t-34-85-tank-ca24cc254922473a91ec213aebd83292" target="_blank" rel="noreferrer">T-34 85 Tank</a>" by Julian,
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> ·
+        <a href="https://polyhaven.com" target="_blank" rel="noreferrer">Poly Haven</a> (CC0)
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
